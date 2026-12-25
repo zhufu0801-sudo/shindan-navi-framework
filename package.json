@@ -1,0 +1,15 @@
+{
+  "name": "shindan-navi-framework",
+  "version": "0.1.0",
+  "description": "加工機の故障診断と案件管理",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test test/*.test.js",
+    "backup": "node server.js --backup"
+  },
+  "optionalDependencies": { "@anthropic-ai/sdk": "^1.24.0" }
+}
