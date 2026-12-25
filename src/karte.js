@@ -11,7 +11,7 @@ module.exports = (db, { url, token, now, fetch = globalThis.fetch, ttl = 20000 }
     for (const p of master.parts) stock[p.partNo] = { name: p.name, category: p.category, siteA: 0, siteB: 0, leadDays: p.leadDays, discontinued: !!p.discontinued, successor: p.successor || null };
     for (const i of master.inventory) if (stock[i.partNo]) stock[i.partNo][i.site === 'SITE-A' ? 'siteA' : 'siteB'] += Math.max(0, i.onHand - (i.reserved || 0));
     return {
-      asOf: installed.asOf, linked: !!master.zhizhu?.linked, positions: master.positions.map(p => ({ code: p.code, name: p.name, category: p.category })), stock,
+      asOf: installed.asOf, linked: !!master.zhizhu?.linked, sites: (master.sites || []).map(s => ({ code: s.code, name: s.name })), positions: master.positions.map(p => ({ code: p.code, name: p.name, category: p.category })), stock,
       machines: targets.map(m => ({
         id: m.serial, model: m.model, power: m.currentPower || m.power, options: m.options || {}, shipped: m.shippedOn, customer: m.customer, area: m.area,
         parts: Object.fromEntries(m.installed.map(p => [p.position, { pn: p.partNo, name: p.partName || p.positionName, position: p.positionName, qty: p.qty, since: p.installedOn, shippedPn: p.shippedPartNo, status: p.status }])),
@@ -20,7 +20,9 @@ module.exports = (db, { url, token, now, fetch = globalThis.fetch, ttl = 20000 }
     };
   }
   function save(installed, master, at) { const data = shape(installed, master); db.run('INSERT INTO cache VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET body=excluded.body, at=excluded.at', 'karte', JSON.stringify(data), at); mem = data; return data; }
-  const cached = () => { if (!mem) { const c = db.get('SELECT body FROM cache WHERE key=?', 'karte'); mem = c ? JSON.parse(c.body) : { asOf: null, positions: [], stock: {}, machines: [] }; } return mem; };
+  // 拠点のコードは号機カルテのものを使う。控えに拠点がないときは、この仮の名前で補う
+  const SITES = [{ code: 'SITE-A', name: '拠点A' }, { code: 'SITE-B', name: '拠点B' }];
+  const cached = () => { if (!mem) { const c = db.get('SELECT body FROM cache WHERE key=?', 'karte'); mem = c ? JSON.parse(c.body) : { asOf: null, positions: [], stock: {}, machines: [] }; if (!mem.sites?.length) mem.sites = SITES; } return mem; };
 
   async function refresh() {
     tried = Date.now();

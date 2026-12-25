@@ -118,7 +118,7 @@ module.exports = function createApp({ db, karte, auth, docs, config }) {
     checkPw(body.next); db.run('UPDATE users SET pass=? WHERE id=?', auth.hashPassword(body.next), user.id); auth.dropSessions(user.id); audit(user.name, 'パスワードを変更', user.login); res.setHeader('set-cookie', 'sid=; Path=/; Max-Age=0'); return {};
   });
 
-  on('GET', '/api/base', any, async () => { const d = await karte.data(), { R, version } = rules(); return { today: today(), machines: d.machines.map(m => ({ id: m.id, model: m.model, power: m.power, options: m.options || {}, shipped: m.shipped, customer: m.customer, area: m.area })), rules: { version, alarms: R.alarms, symptoms: R.symptoms, checks: R.checks, causes: R.causes, approvedL1: R.approvedL1 }, dangers: S.dangers, positions: d.positions, stock: d.stock, linked: !!d.linked, users: db.all('SELECT id,name,role FROM users WHERE active=1 ORDER BY name'), karte: karte.status(), ai: !!config.aiModel, karteLink: config.karteLink, zhizhuLink: config.zhizhuLink || '' }; });
+  on('GET', '/api/base', any, async () => { const d = await karte.data(), { R, version } = rules(); return { today: today(), machines: d.machines.map(m => ({ id: m.id, model: m.model, power: m.power, options: m.options || {}, shipped: m.shipped, customer: m.customer, area: m.area })), rules: { version, alarms: R.alarms, symptoms: R.symptoms, checks: R.checks, causes: R.causes, approvedL1: R.approvedL1 }, dangers: S.dangers, positions: d.positions, sites: d.sites, stock: d.stock, linked: !!d.linked, users: db.all('SELECT id,name,role FROM users WHERE active=1 ORDER BY name'), karte: karte.status(), ai: !!config.aiModel, karteLink: config.karteLink, zhizhuLink: config.zhizhuLink || '' }; });
   on('POST', '/api/diagnose', any, async ({ body }) => { const { data, m } = await machineOf(body.serial), { R, version } = rules(), input = cleanInput(body.input, R); return { version, input, machine: m, result: staffView(diagnose(input, m, R), m, data) }; });
 
   on('GET', '/api/cases', any, ({ query }) => ({ cases: list(query), today: today() }));
@@ -149,7 +149,7 @@ module.exports = function createApp({ db, karte, auth, docs, config }) {
     const id = +p.id, c0 = caseRow(id); need(c0.status !== 'closed', '完了した案件には登録できません', 409);
     const data = await karte.data(true), m = data.machines.find(x => x.id === c0.serial); need(m, 'その号機は号機カルテにありません', 404);
     need(isDate(body.date) && body.date <= today(), '交換日は今日までの日付にしてください');
-    need(body.site == null || ['SITE-A', 'SITE-B'].includes(body.site), '出庫元が正しくありません');
+    need(body.site == null || data.sites.some(s => s.code === body.site), '出庫元が正しくありません');
     need(Array.isArray(body.changes) && body.changes.length && body.changes.length <= 20, '交換した部品を選んでください');
     const seen = new Set(), changes = body.changes.map(x => {
       const cur = m.parts[x.position], pos = data.positions.find(y => y.code === x.position); need(cur && pos, '部位が正しくありません'); need(!seen.has(x.position), `${pos.name}が重複しています`); seen.add(x.position);

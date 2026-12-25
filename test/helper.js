@@ -13,6 +13,7 @@ async function fakeKarte() {
     if (q.url.endsWith('/installed')) return send(200, k.installed); if (q.url.endsWith('/master')) return send(200, master());
     if (q.method === 'GET') { const id = decodeURIComponent(q.url.split('/').pop()); return k.events.has(id) ? send(200, { id: 'E1', voided: k.voided.has(id), voidReason: '入力まちがい' }) : send(404, { error: 'ない' }); }
     k.posts++; let t = ''; for await (const c of q) t += c; const b = JSON.parse(t); if (k.mode === 'reject') return send(409, { error: '今の型番と違います' });
+    if (b.site != null && !master().sites.some(x => x.code === b.site)) return send(400, { error: '拠点を選んでください' });
     const again = k.events.has(b.externalId); if (!again) { k.events.set(b.externalId, b); for (const c of b.changes) Object.assign(k.installed.machines.find(m => m.serial === b.serial).installed.find(p => p.position === c.position), { partNo: c.to, status: 'confirmed' }); }
     if (k.mode === 'lost') return q.socket.destroy(); send(again ? 200 : 201, { id: 'E1' });
   });

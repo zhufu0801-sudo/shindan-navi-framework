@@ -1,6 +1,6 @@
 'use strict';
 const { upgrade: A, plain: B, unknown: C } = require('../seed/machine-data.json').cast;
-const test = require('node:test'), assert = require('node:assert'), { start } = require('./helper');
+const test = require('node:test'), assert = require('node:assert'), { start, master } = require('./helper');
 let t, a, n = 0; test.beforeEach(async () => { t = await start(); a = await t.as('service'); }); test.afterEach(() => t.stop());
 const open = async (serial = A) => (await a('POST', '/cases', { serial, input: { mode: 'alarm', alarm: 'D201' } })).b.id;
 const swap = async id => { const d = await t.karte.data(true), m = d.machines.find(x => x.id === A), pos = d.positions.find(p => m.parts[p.code]?.pn && m.parts[p.code].qty === 1); return { from: m.parts[pos.code].pn, r: await a('POST', `/cases/${id}/parts`, { date: '2026-01-10', site: 'SITE-A', changes: [{ position: pos.code, to: m.parts[pos.code].pn, qty: 1 }] }) }; };
@@ -12,3 +12,5 @@ test('号機カルテ側の取り消しに気づく', async () => { const id = a
 test('まちがった交換は送る前に断る', async () => { const id = await open(), p = b => a('POST', `/cases/${id}/parts`, { date: '2026-01-10', site: null, ...b }), d = await t.karte.data(true), m = d.machines.find(x => x.id === A), pos = d.positions.find(x => m.parts[x.code]), c = { position: pos.code, to: m.parts[pos.code].pn, qty: 1 }, wrong = Object.keys(d.stock).find(k => d.stock[k].category !== pos.category);
   for (const b of [{ changes: [] }, { changes: [{ ...c, to: 'NOPE' }] }, { changes: [{ ...c, to: wrong }] }, { changes: [{ ...c, qty: 99 }] }, { changes: [c, c] }, { changes: [c], date: '2999-01-01' }, { changes: [c], site: 'TOKYO' }]) assert.equal((await p(b)).s, 400, JSON.stringify(b)); assert.equal(t.k.posts, 0); });
 test('形式の違うデータで、控えを壊さない', async () => { await t.karte.data(true); t.k.installed = { schemaVersion: 9 }; const d = await t.karte.data(true); assert.ok(d.machines.length); assert.equal(t.karte.status().ok, false); });
+test('出庫元は、号機カルテの拠点コードのまま送る', async () => { const { sites } = (await a('GET', '/base')).b; assert.deepEqual(sites.map(s => s.code), master().sites.map(s => s.code)); assert.equal(sites.length, 2); const id = await open(), m = (await t.karte.data(true)).machines.find(x => x.id === A), put = site => a('POST', `/cases/${id}/parts`, { date: '2026-01-10', site, changes: [{ position: 'HEAD-LENS-L', to: m.parts['HEAD-LENS-L'].pn, qty: 1 }] });
+  for (const { code } of sites) assert.equal((await put(code)).b.parts.at(-1).state, 'sent'); assert.deepEqual([...t.k.events.values()].map(e => e.site), sites.map(s => s.code)); assert.equal((await put('NOWHERE')).s, 400); });
