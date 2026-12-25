@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "加工機の故障診断と案件管理",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-only",
   "engines": { "node": ">=22.16" },
   "scripts": {
     "start": "node server.js",

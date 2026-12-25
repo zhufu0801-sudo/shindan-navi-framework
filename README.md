@@ -54,3 +54,9 @@ Windows 也可以双击 `start-demo.bat` 或 `start.bat`。地址是 http://loca
 `src/engine.js` 诊断，`src/safety.js` 安全规则，`src/app.js` 接口，`src/karte.js` 和号機カルテ的连接，`src/ai.js` AI，`public/` 界面，`seed/` 占位内容，`test/` 测试（`npm test`）。
 
 二维码由 `public/qrcode.js`（qrcode-generator，MIT）生成，不联网。
+
+## 许可证
+
+[GPL-3.0](LICENSE)。可以使用、修改和商用；把修改版发给别人时，要同样按 GPL-3.0 公开源代码。
+
+字体 Noto Sans JP 和 Inter 按 SIL OFL 1.1，见 `public/*-LICENSE.txt`；`public/qrcode.js` 按 MIT。
