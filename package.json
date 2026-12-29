@@ -1,6 +1,6 @@
 {
   "name": "shindan-navi-framework",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "加工機の故障診断と案件管理",
   "private": true,
   "license": "GPL-3.0-only",
