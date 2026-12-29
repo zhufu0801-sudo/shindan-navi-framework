@@ -30,7 +30,7 @@ const auth = require('./src/auth')(db), docs = require('./src/docs')(db);
 const karte = require('./src/karte')(db, { url: (env.KARTE_URL || 'http://127.0.0.1:8701').replace(/\/$/, ''), token: env.KARTE_API_TOKEN || (demo ? 'gk_demo_local_only' : ''), now });
 const ai = AI.fromEnv(env);
 const setupCode = crypto.randomBytes(5).toString('hex');
-const app = require('./src/app')({ db, karte, auth, docs, config: { now, demo, setupCode, backupDir, aiModel: ai.model, aiSend: ai.send, aiDailyLimit: +(env.AI_DAILY_LIMIT || 50), secureCookie: env.COOKIE_SECURE === '1', trustProxy: env.TRUST_PROXY === '1', supportPhone: env.SUPPORT_PHONE || '', karteLink: env.KARTE_LINK || 'http://localhost:8701', zhizhuLink: env.ZHIZHU_URL || (demo ? 'http://127.0.0.1:4321/plugins/machinery/index.html' : '') } });
+const app = require('./src/app')({ db, karte, auth, docs, config: { now, demo, setupCode, backupDir, aiModel: ai.model, aiSend: ai.send, aiDailyLimit: +(env.AI_DAILY_LIMIT || 50), secureCookie: env.COOKIE_SECURE === '1', trustProxy: env.TRUST_PROXY === '1', supportPhone: env.SUPPORT_PHONE || '', karteLink: env.KARTE_LINK || 'http://localhost:8701', zhizhuLink: env.ZHIZHU_URL || '' } });
 
 require('./seed/init')({ db, app, karte, docs, auth, now, demo });
 app.server.listen(PORT, HOST, () => {
