@@ -60,6 +60,24 @@ Machine, part and stock data come from [Gouki Karte](https://github.com/zhufu080
 
 Search the [Issues](https://github.com/zhufu0801-sudo/shindan-navi-framework/issues?q=is%3Aissue) first. If it is not there, open a new one and say what happened, how to reproduce it and what computer you use. Leave out customer names, phone numbers and keys.
 
+## Questions and answers
+
+### Does the AI decide the cause?
+
+No. Scores in the rule table rank the causes, so the same input always gives the same result. AI is off by default; when on, it only adds candidates from your registered documents and quotes the original text.
+
+### Can I use it on a real machine as it is?
+
+No. The alarm numbers, causes and steps are made up. Replace them with content for your machine and have somebody who knows it check them.
+
+### Do I also need Gouki Karte?
+
+Not to try it. Real use needs a connection to [Gouki Karte](https://github.com/zhufu0801-sudo/gouki-karte-framework), which supplies the machines, fitted parts and stock.
+
+### Is it free, and can I use it commercially?
+
+Yes to both. The license is GPL-3.0: if you give a modified version to others, you must publish its source too.
+
 ## License
 
 [GPL-3.0](LICENSE). You may use, modify and sell it. If you distribute a modified version, publish its source under GPL-3.0 too.
