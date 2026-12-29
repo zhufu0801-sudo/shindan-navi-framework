@@ -1,10 +1,22 @@
-# 故障診断ナビ（框架）
+# 故障診断ナビ
 
-受理加工机的故障，按对应表给出原因、对应级别和手顺，并记录到处理完为止。界面是日语，使用说明有日语和中文。
+**简体中文** ｜ [日本語](README.ja.md) ｜ [English](README.en.md)
 
-这个仓库只有框架：程序、界面、测试，以及少量虚构的占位内容（3 个报警、2 个现象、8 个原因）。**对应表、报警编号和手顺都是虚构的。** 用在真机之前，必须换成实物的内容，并由懂机器的人确认。
+机器出故障时，选报警编号、回答几个问题，就告诉你可能的原因、怎么处理、要不要上门、带什么零件，并一直记录到处理完。界面是日语，使用说明有日语和中文。
 
 ![故障診断ナビ的案件页面（虚构内容）](docs/screenshot.png)
+
+## 下载就能用（Windows）
+
+1. 下载 **[shindan-navi-windows.zip](https://github.com/zhufu0801-sudo/shindan-navi-framework/releases/latest/download/shindan-navi-windows.zip)**，右键点它，选「全部解压缩」。
+2. 打开解压出来的文件夹，双击 `start-demo.bat`。不用另外装软件。
+3. 浏览器会自动打开，已经登录好了。里面的报警、原因和步骤都是编的，随便点。
+
+第一次双击时，Windows 可能弹出蓝色的提示：点「更多信息」，再点「仍要运行」。公司电脑不让运行的，请找管电脑的人。不用了就关掉那个黑色的窗口。
+
+旧版本在 [Releases](https://github.com/zhufu0801-sudo/shindan-navi-framework/releases)。那里的 Source code 是给写程序的人看的，只想用的话不用下。
+
+**Mac、Linux，或想从源代码启动**：看下面的「从源代码启动」。
 
 ## 有什么用
 
@@ -17,16 +29,9 @@
 
 **给谁用**：设备厂商或代理商的售后、客服和上门维修人员。
 
-## 日本語
+## 用在真机之前
 
-**故障診断ナビは、加工機の故障の受付から対応の完了までを支えるシステムです。** ベテランの判断を対応表にまとめ、経験の浅い人でも同じ手順で対応できるようにします。
-
-- アラーム番号や現象を選び、質問に答えると、考えられる原因と手順が出ます。
-- お客様で対応、リモート対応、訪問対応のどれかを示し、訪問に必要な部品と在庫も出します。
-- 煙、水漏れ、感電などの危険があるときは診断を止め、手順を表示しません。
-- 実際の原因を記録し、対応表の改善に使えます。
-
-設備メーカーや代理店の保守担当者向けです。対応表、アラーム番号、手順はすべて架空のため、そのままでは実機に使えません。
+这个仓库是框架：程序、界面、测试，以及少量虚构的占位内容（3 个报警、2 个现象、8 个原因）。**对应表、报警编号和手顺都是虚构的。** 用在真机之前，必须换成实物的内容，并由懂机器的人确认。
 
 ## 功能
 
@@ -36,14 +41,16 @@
 - 给客户的专用链接和二维码，只显示获准由客户自己做的手顺
 - 可选的 AI 资料检索
 
-## 启动
+## 从源代码启动
 
 需要 [Node.js](https://nodejs.org/) 22.16 以上，没有必装的依赖。
 
+    git clone https://github.com/zhufu0801-sudo/shindan-navi-framework
+    cd shindan-navi-framework
     node server.js --demo --open    # 试用：虚构内容，自动以管理员登录，只能在本机打开
     node server.js --open           # 正式：用窗口里显示的「設定コード」建第一个管理员
 
-Windows 也可以双击 `start-demo.bat` 或 `start.bat`。地址是 http://localhost:8702/ 。
+Windows 也可以双击 `start-demo.bat`（试用）或 `start.bat`（正式），Mac 用 `start.command`。地址是 http://localhost:8702/ 。
 
 试用时想换权限：退出后用 `service` 或 `support` 登录，密码都是 `demo-pass-2027`。
 
@@ -78,6 +85,10 @@ Windows 也可以双击 `start-demo.bat` 或 `start.bat`。地址是 http://loca
 `src/engine.js` 诊断，`src/safety.js` 安全规则，`src/app.js` 接口，`src/karte.js` 和号機カルテ的连接，`src/ai.js` AI，`public/` 界面，`seed/` 占位内容，`test/` 测试（`npm test`）。
 
 二维码由 `public/qrcode.js`（qrcode-generator，MIT）生成，不联网。
+
+## 出了问题
+
+先在 [Issues](https://github.com/zhufu0801-sudo/shindan-navi-framework/issues?q=is%3Aissue) 里搜一下有没有一样的；没有就新建一条，按里面的格子写：发生了什么、怎么做会出现、用的什么电脑。请不要写客户名、电话和密钥。
 
 ## 许可证
 
