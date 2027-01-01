@@ -6,6 +6,12 @@
 
 ![故障診断ナビの案件画面（架空の内容）](docs/screenshot.png)
 
+## まずブラウザーで試す
+
+**[体験版を開く](https://app.zhizhuai.top:8717/?lang=ja)**：登録もインストールも要りません。中の会社やデータは架空で、一人ずつ分かれています。AI は1人1日5回までです。実在の会社名や個人情報は入力しないでください。
+
+体験版は別に用意したもので、機能と内容はこのリポジトリより多くなっています。紹介と必要な機器は[こちら](https://try.zhizhuai.top/products/ja/shindan.html)をご覧ください。
+
 ## ダウンロードして使う（Windows）
 
 1. **[shindan-navi-windows.zip](https://github.com/zhufu0801-sudo/shindan-navi-framework/releases/latest/download/shindan-navi-windows.zip)** をダウンロードし、右クリックして「すべて展開」を選びます。
