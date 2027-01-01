@@ -8,7 +8,7 @@ Helps service staff handle a machine fault from the first call to the finished j
 
 ## Try it in your browser first
 
-**[Open the free trial](https://app.zhizhuai.top:8717/?lang=en)**: no sign-up, nothing to install. Companies and data are fictional, everyone gets their own copy, and AI is limited to 5 uses a day per person. Please do not enter real company names or personal information.
+**[Open the free trial](https://app.zhizhuai.top:8717/?lang=en)**: no sign-up, nothing to install. Companies and customers are fictional, everyone gets their own copy, and AI is limited to 5 uses a day per person. Please do not enter real company names or personal information.
 
 The trial is a separate version with more features and content than this repository. See [this page](https://try.zhizhuai.top/products/en/shindan.html) for an introduction and device requirements.
 
